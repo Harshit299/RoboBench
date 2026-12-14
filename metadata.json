@@ -1,0 +1,6 @@
+{
+  "name": "RoboBench",
+  "description": "All-in-one interactive engineering learning, electronics simulation, embedded systems, robotics, and control systems laboratory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,2254 @@
+# PROJECT: ROBOBENCH
+## Complete Interactive Engineering Learning, Electronics Simulation, Embedded Systems, and Robotics Platform
+
+# 1. PROJECT VISION
+
+I want to develop a comprehensive engineering application called **RoboBench**.
+
+RoboBench should be an all-in-one interactive platform for electronics, electrical engineering, analog and digital electronics, embedded systems, microcontrollers, robotics, mechatronics, automation, and control systems.
+
+The application should combine five major capabilities:
+
+1. An interactive engineering learning platform.
+2. A virtual electronics and circuit simulation environment.
+3. An engineering workbench containing calculators and development tools.
+4. An interactive robotics and control systems laboratory.
+5. An AI-powered engineering tutor, coding assistant, and debugging system.
+
+The target audience includes:
+
+- Electronics enthusiasts and hobbyists.
+- Robotics hobbyists and makers.
+- Embedded systems developers.
+- Engineering students.
+- Arduino, ESP32, STM32, and Raspberry Pi Pico developers.
+- Electrical and electronics engineering learners.
+- Robotics and mechatronics engineers.
+- Automation and control systems enthusiasts.
+- People interested in autonomous robots and intelligent systems.
+
+The application should allow users to learn concepts, experiment virtually, design circuits, simulate projects, calculate engineering parameters, generate code, debug problems, and manage their actual engineering projects.
+
+## Core philosophy
+
+RoboBench should follow this complete workflow:
+
+**LEARN → UNDERSTAND → EXPERIMENT → DESIGN → CALCULATE → SIMULATE → BUILD → DEBUG → DOCUMENT**
+
+For example, consider someone learning about PWM-based DC motor control.
+
+The user should be able to:
+
+1. Learn the fundamentals of PWM through an interactive lesson.
+2. Understand frequency and duty cycle using animated waveforms.
+3. Change PWM parameters using interactive sliders.
+4. Observe how motor speed changes.
+5. Explore the internal working of a DC motor and motor driver.
+6. Build a virtual motor control circuit.
+7. Calculate motor and PWM parameters.
+8. Generate Arduino or STM32 code.
+9. Simulate the project where supported.
+10. Save the circuit, calculations, code, and experiment in a project workspace.
+
+This interconnected experience should be the defining characteristic of RoboBench.
+
+The application should be inspired by the general educational philosophy of interactive engineering learning platforms such as Ohmie, but it must have its own original identity, interface, visual design, content, and implementation.
+
+Do not copy Ohmie's branding, mascot, illustrations, proprietary lesson content, screen layouts, or distinctive visual designs.
+
+Create an original and technically sophisticated engineering platform.
+
+---
+
+# 2. GLOBAL APPLICATION STRUCTURE
+
+Organize the application into the following primary sections:
+
+1. Home Dashboard
+2. Learn
+3. Explore Engineering
+4. Electronics Lab
+5. Circuit Studio
+6. Project Simulator
+7. Circuit Builder
+8. How It Works
+9. Module Explorer
+10. Embedded Systems Lab
+11. Sensors and Actuators
+12. Robotics Lab
+13. Control Systems Lab
+14. PCB Design Lab
+15. Programming Studio
+16. AI Engineering Assistant
+17. Component Library
+18. Project Workspace
+19. Practice and Challenges
+20. User Profile and Progress
+
+Create a clear navigation system with a desktop sidebar and responsive navigation for tablets and mobile devices.
+
+Organize the application into two interconnected working modes:
+
+**Learning Mode:** Structured lessons, visual explanations, interactive experiments, quizzes, flashcards, practice problems, and learning roadmaps.
+
+**Engineering Mode:** Circuit design, electronic simulations, component selection, calculators, robotics simulations, code generation, debugging, and project development.
+
+Users should be able to move between these modes without losing their work or progress.
+
+---
+
+# 3. IMPORTANT GLOBAL NAVIGATION REQUIREMENT: BACK ARROW ON EVERY PAGE
+
+Implement a consistent **Back Navigation System** throughout the entire application.
+
+This is a mandatory UI and usability requirement.
+
+### 3.1 Back Arrow Placement
+
+Every application page and nested tool page must contain a clearly visible left-pointing Back Arrow in the page header.
+
+The arrow should appear consistently in the same general position across the application.
+
+Examples include:
+
+- Learning course pages.
+- Individual lesson pages.
+- Electronics calculators.
+- Circuit analysis tools.
+- Circuit Builder.
+- Project Simulator.
+- Individual project pages.
+- How It Works pages.
+- Module Explorer.
+- Component details.
+- Robotics simulators.
+- PID controller simulator.
+- Communication protocol visualizers.
+- Code editor.
+- AI assistant.
+- Project workspace.
+- Individual project details.
+- User settings.
+- All other nested application pages.
+
+Do not limit this feature to only the main sections.
+
+### 3.2 Back Navigation Behaviour
+
+When the user clicks the Back Arrow:
+
+1. Navigate to the actual previous page visited by the user.
+2. Preserve the user's previous page state wherever possible.
+3. Preserve entered calculator values, selected components, circuit connections, and project data.
+4. Preserve scroll position when returning to a previously visited page, where appropriate.
+5. Avoid unnecessarily reloading the previous page.
+6. Do not always redirect users to the dashboard.
+
+For example:
+
+If a user navigates:
+
+Dashboard → Electronics Lab → RC Calculator → RC Simulation
+
+Clicking Back should navigate:
+
+RC Simulation → RC Calculator → Electronics Lab → Dashboard.
+
+It should follow the actual navigation history rather than a fixed route.
+
+### 3.3 Fallback Behaviour
+
+Some pages may be opened directly without an existing in-app navigation history.
+
+In such cases:
+
+- Return the user to the parent section or appropriate dashboard.
+- Do not leave the Back Arrow nonfunctional.
+- Do not navigate to an unrelated or external page.
+
+### 3.4 Additional Navigation Requirements
+
+- Support browser back and forward navigation.
+- Synchronize the application navigation history with browser history where technically appropriate.
+- Ensure that direct links and page refreshes work correctly.
+- Do not create duplicate history entries for unnecessary UI updates.
+- Preserve the current simulation and workspace state when possible.
+- Use a consistent arrow icon, size, and hover behaviour.
+- Provide a tooltip such as "Go back".
+- Ensure the arrow works with mouse, touchscreen, and keyboard navigation.
+
+Use breadcrumbs where helpful for deep navigation, but do not replace the Back Arrow with breadcrumbs.
+
+**Important:** The Back Arrow must be present on every navigable page, including deeply nested tools and individual learning or project pages. Verify this through application-wide testing.
+
+---
+
+# 4. LEARNING PLATFORM
+
+Create a complete engineering education platform with structured courses, interactive lessons, visual explanations, quizzes, and practical experiments.
+
+Do not make the learning platform a collection of static articles.
+
+## 4.1 Engineering Course Library
+
+Organize courses into subjects, topics, difficulty levels, and prerequisites.
+
+### A. Electrical Engineering Fundamentals
+
+Include:
+
+- Introduction to electricity.
+- Electric charge and electrons.
+- Conductors and insulators.
+- Voltage and potential difference.
+- Current and resistance.
+- Ohm's law.
+- Electrical power and energy.
+- Series and parallel circuits.
+- Kirchhoff's Current Law.
+- Kirchhoff's Voltage Law.
+- Voltage and current sources.
+- Grounding and reference nodes.
+- Internal resistance.
+- Multimeter fundamentals.
+
+### B. Circuit Analysis
+
+Include:
+
+- Basic circuit analysis.
+- Nodal analysis.
+- Mesh analysis.
+- Kirchhoff's laws.
+- Superposition theorem.
+- Thevenin's theorem.
+- Norton's theorem.
+- Source transformation.
+- Maximum power transfer theorem.
+- RC circuits.
+- RL circuits.
+- RLC circuits.
+- Transient response.
+- Steady-state response.
+- AC circuit analysis.
+- Phasors.
+- Impedance and admittance.
+- Resonance.
+- Complex power.
+
+Provide interactive examples and step-by-step numerical problems.
+
+### C. Analog Electronics
+
+Include:
+
+- Semiconductor fundamentals.
+- PN junction diode.
+- Zener diode.
+- Rectifiers.
+- Clippers and clampers.
+- BJT fundamentals.
+- MOSFET fundamentals.
+- Transistor biasing.
+- Transistor amplifiers.
+- Operational amplifiers.
+- Inverting and non-inverting amplifiers.
+- Summing amplifiers.
+- Comparators.
+- Schmitt triggers.
+- Active and passive filters.
+- Oscillators.
+- Voltage regulators.
+- Linear power supplies.
+- Switching power supplies.
+- Power electronics fundamentals.
+
+Provide virtual circuit experiments to demonstrate how component values affect circuit behaviour.
+
+### D. Digital Electronics and Logic Design
+
+Include:
+
+- Binary, decimal, and hexadecimal systems.
+- Binary arithmetic.
+- Logic gates.
+- Boolean algebra.
+- Truth tables.
+- De Morgan's laws.
+- Combinational logic.
+- Half adders and full adders.
+- Multiplexers and demultiplexers.
+- Encoders and decoders.
+- Comparators.
+- Sequential logic.
+- Latches.
+- SR, JK, D, and T flip-flops.
+- Counters.
+- Shift registers.
+- Finite state machines.
+- Timing diagrams.
+- Memory fundamentals.
+- Digital circuit design.
+- Basic computer architecture.
+
+Provide an interactive digital logic design environment.
+
+### E. Embedded Systems
+
+Include:
+
+- Embedded systems fundamentals.
+- Microcontroller architecture.
+- GPIO.
+- Digital input and output.
+- ADC and DAC.
+- PWM.
+- Timers and counters.
+- Interrupts.
+- Watchdog timers.
+- Registers and bit manipulation.
+- Memory architecture.
+- UART.
+- SPI.
+- I2C.
+- CAN.
+- Embedded C and C++.
+- Memory management.
+- Real-time systems.
+- RTOS fundamentals.
+- Device driver development.
+- Hardware and firmware integration.
+
+### F. Microcontrollers and Development Boards
+
+Create separate learning tracks for:
+
+- Arduino Uno and Mega.
+- ESP32.
+- STM32.
+- Raspberry Pi Pico.
+- Other commonly used development boards.
+
+Cover architecture, GPIO, peripherals, programming, communication interfaces, timers, interrupts, and practical applications.
+
+### G. Robotics and Mechatronics
+
+Include:
+
+- Robotics fundamentals.
+- Types of robotic systems.
+- Degrees of freedom.
+- Coordinate systems.
+- Forward kinematics.
+- Inverse kinematics.
+- Denavit-Hartenberg parameters.
+- Homogeneous transformations.
+- Robot Jacobian.
+- Robot singularities.
+- Robot dynamics.
+- Trajectory planning.
+- Motion planning.
+- Robot control.
+- Sensors and actuators.
+- Manipulation and grasping.
+- Mobile robotics.
+- Autonomous navigation.
+- SLAM fundamentals.
+- ROS 2.
+
+### H. Control Systems
+
+Include:
+
+- Mathematical modelling.
+- Transfer functions.
+- Block diagrams.
+- System response.
+- Stability.
+- First-order and second-order systems.
+- Time-domain analysis.
+- Frequency-domain analysis.
+- Root locus.
+- Bode plots.
+- PID control.
+- State-space representation.
+- Controllability and observability.
+- Digital control.
+- Sensor fusion.
+- Complementary filters.
+- Kalman filters.
+
+### I. Physics
+
+Include:
+
+- Classical mechanics.
+- Force and motion.
+- Energy and momentum.
+- Rotational dynamics.
+- Electricity and magnetism.
+- Magnetic fields.
+- Electromagnetic induction.
+- Waves.
+- Signals and oscillations.
+
+### J. Mathematics
+
+Include:
+
+- Algebra.
+- Trigonometry.
+- Vectors.
+- Matrices.
+- Complex numbers.
+- Differentiation.
+- Integration.
+- Calculus.
+- Differential equations.
+- Linear algebra.
+- Numerical methods.
+- Probability and statistics.
+
+Connect mathematical concepts with their practical applications in electronics and robotics.
+
+### K. Computer Architecture and Programming
+
+Include:
+
+- CPU fundamentals.
+- Registers.
+- ALU.
+- Memory hierarchy.
+- Instruction execution.
+- Assembly language.
+- C and C++.
+- Python.
+- Data structures.
+- Algorithms.
+- Bitwise operations.
+- Object-oriented programming.
+- Microcontroller programming.
+
+### L. PCB Design and Hardware Development
+
+Include:
+
+- PCB fundamentals.
+- Schematic design.
+- Component footprints.
+- PCB layout.
+- Routing.
+- Ground planes.
+- Power distribution.
+- Design rule checks.
+- Gerber files.
+- Manufacturing and assembly.
+
+### M. Signal Processing and AI for Robotics
+
+Include:
+
+- Analog and digital signals.
+- Sampling and quantization.
+- Noise and filtering.
+- Fourier transform.
+- Discrete Fourier transform.
+- Digital filters.
+- Sensor signal processing.
+- Feature extraction.
+- Machine learning fundamentals.
+- Computer vision.
+- Edge AI.
+- AI applications in robotics.
+
+## 4.2 Structured Interactive Lessons
+
+Each topic should be divided into manageable lessons.
+
+Every lesson should contain:
+
+1. Learning objectives.
+2. A clear explanation.
+3. Animated or visual demonstrations where appropriate.
+4. Important equations.
+5. Interactive experiments.
+6. Practical engineering examples.
+7. Short quizzes.
+8. A summary.
+9. Links to relevant calculators and simulators.
+
+Prefer simple and understandable explanations.
+
+Use more visual demonstrations and fewer unnecessary paragraphs.
+
+## 4.3 Interactive Concept Visualizer
+
+Create reusable visualization tools for:
+
+- Electric current.
+- Electron flow.
+- Voltage and resistance.
+- Capacitor charging and discharging.
+- Diode conduction.
+- Transistor operation.
+- MOSFET switching.
+- Op-amp behaviour.
+- PWM signals.
+- ADC sampling.
+- Logic gate operations.
+- Flip-flop state changes.
+- Timer operation.
+- Communication protocols.
+- PID response.
+- Robot coordinate transformations.
+
+Allow users to modify relevant parameters and immediately observe the results.
+
+## 4.4 Quizzes and Practice
+
+Support:
+
+- Multiple-choice questions.
+- True/false questions.
+- Numerical problems.
+- Fill in the blanks.
+- Matching exercises.
+- Component identification.
+- Circuit identification.
+- Waveform interpretation.
+- Predicting circuit outputs.
+- Code debugging challenges.
+- Logic state prediction.
+- Circuit fault detection.
+
+Provide an explanation after every answer.
+
+Offer hints before revealing answers.
+
+## 4.5 Personalized Learning Roadmaps
+
+Allow users to define learning objectives.
+
+Examples:
+
+- Learn embedded systems using STM32.
+- Learn electronics from scratch.
+- Build an autonomous mobile robot.
+- Learn robot motion planning.
+- Develop a self-balancing robot.
+- Learn circuit analysis and PCB design.
+
+Generate structured roadmaps with:
+
+- Prerequisites.
+- Recommended topic sequence.
+- Lessons.
+- Exercises.
+- Calculators.
+- Simulators.
+- Suggested projects.
+- Learning progress.
+
+Allow users to save and modify their learning paths.
+
+## 4.6 Flashcards and Revision
+
+Implement:
+
+- Formula flashcards.
+- Engineering definitions.
+- Component properties.
+- Communication protocols.
+- Robotics terminology.
+- Custom flashcard decks.
+- Spaced repetition.
+- Revision reminders.
+
+Allow flashcards to be generated from lessons or created manually.
+
+## 4.7 AI Tutor
+
+Allow users to ask questions inside lessons.
+
+The tutor should:
+
+- Explain difficult concepts.
+- Explain equations step by step.
+- Give hints.
+- Generate additional exercises.
+- Explain incorrect answers.
+- Provide practical examples.
+- Adapt to different knowledge levels.
+- Connect related topics.
+
+Provide an appropriate interactive whiteboard for equations, diagrams, and explanations where feasible.
+
+## 4.8 Narrated Lessons
+
+Provide optional text-to-speech narration.
+
+Support play, pause, speed adjustment, and read-along explanations.
+
+---
+
+# 5. ELECTRONICS LAB AND ENGINEERING CALCULATORS
+
+Provide a comprehensive electronics calculator collection.
+
+All calculators must have working input controls, correct equations, unit conversions, input validation, and meaningful explanations.
+
+## 5.1 Basic Electronics Calculators
+
+Include:
+
+- Ohm's law.
+- Resistor colour code.
+- LED current-limiting resistor.
+- Voltage divider.
+- Series and parallel resistance.
+- Capacitance.
+- Inductance.
+- Electrical power.
+- Energy consumption.
+- Battery runtime.
+- Voltage regulator power dissipation.
+- RC time constant.
+- RL time constant.
+
+## 5.2 Circuit Analysis Tools
+
+Include:
+
+- Kirchhoff's laws.
+- Nodal analysis.
+- Mesh analysis.
+- Thevenin equivalent.
+- Norton equivalent.
+- Superposition theorem.
+- Maximum power transfer.
+- Impedance.
+- Reactance.
+- Resonant frequency.
+- RC, RL, and RLC analysis.
+- AC power.
+- Power factor.
+
+Show formulas, substitutions, intermediate steps, and results.
+
+## 5.3 Analog Electronics Calculators
+
+Include:
+
+- Diode circuit calculator.
+- Rectifier output calculator.
+- BJT bias calculator.
+- MOSFET switching calculator.
+- Op-amp gain calculator.
+- Inverting amplifier.
+- Non-inverting amplifier.
+- Active and passive filter calculator.
+- Voltage regulator calculator.
+- 555 timer calculator.
+- Oscillator frequency calculator.
+
+## 5.4 Digital Electronics Tools
+
+Include:
+
+- Number system converter.
+- Binary arithmetic.
+- Boolean algebra simplifier.
+- Truth table generator.
+- Logic gate simulator.
+- Karnaugh map simplifier.
+- Flip-flop truth tables.
+- Counter design calculator.
+- Timing diagram visualizer.
+
+Provide a visual explanation of the results.
+
+---
+
+# 6. CIRCUIT STUDIO AND VIRTUAL ELECTRONICS WORKBENCH
+
+Create a complete virtual electronics environment.
+
+It should combine a virtual breadboard, schematic editor, circuit analysis tools, and simulation capabilities.
+
+## 6.1 Virtual Breadboard
+
+Users should be able to:
+
+- Place electronic components.
+- Connect pins using virtual wires.
+- Rotate and reposition components.
+- Delete or duplicate components.
+- Zoom and pan.
+- Change component values.
+- Save circuits.
+- Load previously saved circuits.
+
+Support common components such as resistors, capacitors, inductors, LEDs, diodes, transistors, MOSFETs, switches, buttons, potentiometers, relays, voltage sources, and basic ICs.
+
+## 6.2 Schematic Editor
+
+Provide a separate schematic editor with:
+
+- Standard electrical symbols.
+- Component placement.
+- Wire connections.
+- Ground and power symbols.
+- Component labels.
+- Net identification.
+- Basic electrical rule checking.
+- Supported simulation export.
+
+## 6.3 Circuit Simulation
+
+Support appropriate simulation capabilities:
+
+- DC operating point.
+- Voltage and current analysis.
+- Transient analysis.
+- RC and RL circuits.
+- Basic RLC circuits.
+- Diode circuits.
+- Transistor switching.
+- Basic op-amp circuits.
+- Digital logic simulation.
+
+Use a suitable established simulation engine or library.
+
+Do not present animated circuit diagrams as real electrical simulations.
+
+## 6.4 Virtual Measuring Instruments
+
+Provide virtual instruments where appropriate:
+
+- Digital multimeter.
+- Oscilloscope.
+- Logic analyzer.
+- Voltage probe.
+- Current probe.
+
+Users should be able to inspect circuit signals and measurements through the simulated instruments.
+
+---
+
+# 7. PROJECT SIMULATOR: SIMULATE COMMON ELECTRONICS AND ROBOTICS PROJECTS
+
+Create a dedicated section called **Project Simulator**.
+
+This should contain a searchable library of ready-to-use electronics, embedded systems, and robotics projects.
+
+Users should be able to open projects, inspect their circuits, modify component values, run simulations, and understand their working principles.
+
+## 7.1 Project Library
+
+Organize projects into categories.
+
+### Basic Electronics Projects
+
+- LED with resistor.
+- Multiple LED circuits.
+- Series and parallel LEDs.
+- LED dimmer.
+- Button-controlled LED.
+- Transistor switch.
+- LDR automatic lighting.
+- Potentiometer-controlled LED.
+- RC charging circuit.
+- Voltage divider.
+- Zener regulator.
+- Bridge rectifier.
+- DC voltage regulator.
+
+### Analog Electronics Projects
+
+- BJT switching circuit.
+- Common-emitter amplifier.
+- MOSFET switching circuit.
+- MOSFET LED dimmer.
+- Inverting op-amp.
+- Non-inverting op-amp.
+- Op-amp comparator.
+- Schmitt trigger.
+- Active low-pass filter.
+- Active high-pass filter.
+- 555 timer astable circuit.
+- 555 timer monostable circuit.
+- Basic audio amplifier.
+- PWM generation circuit.
+
+### Digital Electronics Projects
+
+- Logic gate circuits.
+- Half adder.
+- Full adder.
+- Multiplexer.
+- Demultiplexer.
+- Binary counter.
+- Decade counter.
+- Shift register.
+- Ring counter.
+- Seven-segment controller.
+- Digital clock fundamentals.
+- Flip-flop memory circuit.
+- Simple state machine.
+- Basic ALU.
+
+### Arduino Projects
+
+- LED blinking.
+- Traffic light controller.
+- Button-controlled LED.
+- PWM LED dimmer.
+- Analog voltage measurement.
+- Ultrasonic distance measurement.
+- Servo motor control.
+- Temperature monitoring.
+- DC motor speed control.
+- IR detection.
+- LCD interface.
+- Relay control.
+- Automatic street light.
+
+### ESP32 Projects
+
+- GPIO control.
+- ADC measurement.
+- PWM generation.
+- Temperature and humidity monitoring.
+- Wi-Fi sensor monitoring.
+- Bluetooth communication.
+- Wireless LED control.
+- Sensor data acquisition.
+
+### STM32 Projects
+
+- GPIO configuration.
+- Timer-based LED blinking.
+- PWM motor control.
+- ADC measurement.
+- UART communication.
+- External interrupt.
+- Timer interrupt.
+- Basic sensor interfacing.
+
+### Sensor and Actuator Projects
+
+- Ultrasonic distance measurement.
+- IR obstacle detection.
+- LDR light detection.
+- Temperature sensing.
+- Humidity sensing.
+- MPU6050 monitoring.
+- Encoder-based RPM measurement.
+- DC motor speed control.
+- Servo positioning.
+- Stepper motor control.
+- Buzzer and alarm systems.
+
+### Robotics Projects
+
+- Line-following robot.
+- Obstacle-avoiding robot.
+- Differential-drive robot.
+- Encoder-based speed control.
+- Two-wheel robotic platform.
+- Two-link robotic arm.
+- Servo robotic gripper.
+- Self-balancing robot fundamentals.
+- LiDAR visualization.
+- Mobile robot path planning.
+
+Each project must have an appropriate difficulty level: beginner, intermediate, or advanced.
+
+## 7.2 Individual Project Workspace
+
+Every project should have a dedicated page containing:
+
+- Project overview.
+- Description and learning objectives.
+- Required components.
+- Circuit diagram.
+- Virtual hardware representation.
+- Working explanation.
+- Simulation controls.
+- Important parameters.
+- Live measurements.
+- Related lessons.
+- Relevant calculators.
+- Example code.
+- Troubleshooting information.
+
+Provide simulation controls:
+
+- Start.
+- Pause.
+- Resume.
+- Stop.
+- Reset.
+- Adjust speed.
+- Step-by-step execution where supported.
+
+Allow users to modify parameters and observe changes.
+
+## 7.3 Project Simulation Measurements
+
+Display relevant values depending on the project:
+
+- Voltage.
+- Current.
+- Resistance.
+- Power.
+- PWM frequency.
+- Duty cycle.
+- Sensor readings.
+- Logic states.
+- Motor RPM.
+- Angular position.
+- Temperature.
+- Communication signals.
+
+Do not overload the interface with irrelevant measurements.
+
+---
+
+# 8. CIRCUIT BUILDER: BUILD CUSTOM CIRCUITS USING AVAILABLE COMPONENTS
+
+Create a dedicated section named **Circuit Builder**.
+
+This should provide a drag-and-drop virtual electronics workbench where users can create custom circuits using a searchable component and module library.
+
+## 8.1 Component Library
+
+Include the following categories.
+
+### Basic components
+
+- Resistors.
+- Capacitors.
+- Inductors.
+- LEDs.
+- Diodes.
+- Zener diodes.
+- BJT transistors.
+- MOSFETs.
+- Switches.
+- Push buttons.
+- Potentiometers.
+- Relays.
+- Buzzers.
+- Crystals.
+- Voltage regulators.
+- Operational amplifiers.
+- 555 timer IC.
+
+### Microcontrollers
+
+- Arduino Uno.
+- Arduino Mega.
+- ESP32 DevKit.
+- STM32 Blue Pill.
+- Raspberry Pi Pico.
+
+### Sensors
+
+- HC-SR04.
+- IR obstacle sensor.
+- LDR.
+- DHT11.
+- DHT22.
+- LM35.
+- MPU6050.
+- Rotary encoder.
+- Hall-effect sensor.
+- Temperature sensors.
+- Other common sensor modules.
+
+### Motors and drivers
+
+- DC motor.
+- N20 geared motor.
+- Servo motor.
+- Stepper motor.
+- Brushless DC motor where supported.
+- L298N.
+- L293D.
+- TB6612FNG.
+- A4988.
+- DRV8825.
+
+### Displays and communication
+
+- 16x2 LCD.
+- OLED displays.
+- Seven-segment display.
+- MAX7219.
+- Bluetooth modules.
+- Wi-Fi modules.
+- Shift registers.
+- UART, SPI, and I2C devices.
+
+### Power modules
+
+- DC supply.
+- Battery.
+- Voltage regulator.
+- Buck converter.
+- Boost converter.
+- Battery management module.
+
+The component library must be extensible.
+
+## 8.2 Drag-and-Drop Functionality
+
+Users should be able to:
+
+1. Search for components.
+2. Drag components onto the canvas.
+3. Place multiple modules.
+4. Rotate and reposition them.
+5. Connect pins through virtual wires.
+6. Modify connections.
+7. Delete or duplicate components.
+8. Edit component values.
+9. Zoom and pan.
+10. Save circuits.
+11. Reopen saved circuits.
+12. Export circuit information.
+
+Provide these working views:
+
+- Schematic view.
+- Breadboard view.
+- Component/module view.
+
+Where feasible, allow users to switch between views while preserving the electrical connectivity.
+
+## 8.3 Intelligent Pin and Wiring System
+
+Each component must have defined pins and electrical properties.
+
+For example:
+
+Arduino Uno should expose GPIO, analog, power, and ground pins.
+
+HC-SR04 should expose VCC, GND, TRIG, and ECHO.
+
+L298N should expose its logic inputs, enable pins, motor outputs, and power connections.
+
+Allow users to select pins and create wires.
+
+Provide electrical warnings for:
+
+- Missing power.
+- Missing ground.
+- Unconnected required pins.
+- Incorrect pin assignments.
+- Possible short circuits.
+- Voltage-level mismatches.
+- Current-limit violations.
+- Unsupported connections.
+
+Show understandable explanations with each warning.
+
+Do not declare a connection safe or unsafe without sufficient component specifications.
+
+## 8.4 Component Properties
+
+Clicking a component should open a properties panel.
+
+Allow relevant parameters to be changed.
+
+Examples:
+
+Resistor:
+- Resistance.
+- Tolerance.
+- Power rating.
+
+Capacitor:
+- Capacitance.
+- Voltage rating.
+- Initial voltage where relevant.
+
+LED:
+- Forward voltage.
+- Operating current.
+- Colour.
+
+DC motor:
+- Rated voltage.
+- Resistance.
+- Motor constants.
+- Inertia.
+- Friction.
+
+Sensor:
+- Measurement range.
+- Input values.
+- Output behaviour.
+- Sampling configuration.
+
+Microcontroller:
+- Pin configuration.
+- Operating parameters.
+- Supported peripherals.
+
+## 8.5 Circuit Validation and Simulation
+
+Before running a supported simulation:
+
+- Validate the circuit.
+- Identify missing connections.
+- Check supported electrical constraints.
+- Display warnings.
+- Calculate results.
+- Visualize relevant signals.
+- Highlight possible faults.
+
+Provide circuit simulation wherever the selected components and models support it.
+
+For microcontroller-based circuits, clearly separate electrical analysis, firmware execution, peripheral simulation, and educational behavioural modelling.
+
+---
+
+# 9. HOW IT WORKS: AUTOMATIC PROJECT EXPLANATION ENGINE
+
+Create a feature called **How It Works**.
+
+It should explain the complete operation of a project in a visual and sequential manner.
+
+Users should be able to understand a project without needing to interpret an entire circuit diagram on their own.
+
+## 9.1 Project Explanation
+
+For every supported project, explain:
+
+1. What the project does.
+2. Why it is useful.
+3. Which components are involved.
+4. The function of each component.
+5. How the components are connected.
+6. How information and electrical signals flow.
+7. How the complete system operates.
+8. What happens when the input changes.
+9. What output is expected.
+10. Relevant engineering principles.
+11. Common failure conditions.
+12. Troubleshooting methods.
+
+For example, explain an automatic street light:
+
+- The LDR detects ambient light.
+- Its resistance changes with illumination.
+- The voltage divider produces a changing output voltage.
+- The controller or transistor receives the changing signal.
+- The switching system compares the signal against the required threshold.
+- The LED switches on or off according to the conditions.
+
+Show this complete process visually.
+
+## 9.2 Step-by-Step Animation
+
+Provide controls for:
+
+- Play.
+- Pause.
+- Replay.
+- Previous step.
+- Next step.
+- Select a step.
+- Adjust animation speed.
+
+Every step should have:
+
+- An animation.
+- Highlighted relevant components.
+- Highlighted connections.
+- Short explanation.
+- Relevant measurement or signal information.
+
+Example: Ultrasonic distance measurement.
+
+1. Microcontroller sends a trigger pulse.
+2. Sensor generates an ultrasonic signal.
+3. Sound travels towards an object.
+4. The signal reflects.
+5. The sensor receives the echo.
+6. The microcontroller measures the echo duration.
+7. Distance is calculated from time of flight.
+8. Result is displayed.
+
+## 9.3 Signal Flow Visualization
+
+Show how signals move through the circuit.
+
+Use:
+
+- Animated arrows.
+- Highlighted wires.
+- Voltage indicators.
+- Current indicators.
+- Analog waveform displays.
+- Digital HIGH and LOW states.
+- PWM waveforms.
+- Data transmission indicators.
+- Sensor output representations.
+- Motor movement.
+- Display updates.
+
+Clearly distinguish power connections, analog signals, digital signals, and communication data.
+
+Distinguish conventional current direction from electron flow when explaining current.
+
+## 9.4 What Happens if a Component Is Removed?
+
+For supported projects, provide an optional fault demonstration.
+
+Examples:
+
+- Disconnecting the ground.
+- Removing a series resistor from an LED circuit.
+- Disconnecting the ultrasonic trigger pin.
+- Changing an incorrect sensor connection.
+- Disabling a motor driver input.
+
+Show what changes and explain the reason.
+
+Where appropriate, display the resulting circuit warning or simulation behaviour.
+
+## 9.5 Dynamic Explanations
+
+Users should be able to modify the project while the explanation is active.
+
+For example:
+
+- Change the ambient light level in an LDR project.
+- Change the object distance in an ultrasonic project.
+- Change PWM duty cycle in a motor project.
+- Change capacitance in an RC project.
+
+Update the explanation and visualization in response to changes wherever supported.
+
+---
+
+# 10. MODULE EXPLORER: ANIMATED ELECTRONIC COMPONENT AND MODULE EXPLANATIONS
+
+Create a dedicated section called **Module Explorer**.
+
+The goal is to explain how electronic components, sensors, actuators, development boards, and communication modules actually work.
+
+Every module should have an individual interactive page.
+
+## 10.1 Individual Module Pages
+
+Each module page should include:
+
+- Module name.
+- Image or interactive representation.
+- Basic introduction.
+- Applications.
+- Pinout diagram.
+- Explanation of pins.
+- Operating specifications.
+- Working principle.
+- Input and output behaviour.
+- Internal working visualization where appropriate.
+- Example circuit.
+- Practical project applications.
+- Common mistakes.
+- Interactive experiment.
+- Related courses.
+- Related calculators.
+- Datasheet link.
+
+## 10.2 Component Working Animations
+
+Provide interactive explanations for:
+
+**Resistors**
+- Resistance.
+- Current limitation.
+- Voltage drop.
+- Series and parallel combinations.
+- Power dissipation.
+
+**Capacitors**
+- Charging.
+- Discharging.
+- Energy storage.
+- Time constant.
+- Voltage response.
+
+**Inductors**
+- Magnetic field.
+- Energy storage.
+- Back EMF.
+- Inductive response.
+
+**Diodes**
+- Forward bias.
+- Reverse bias.
+- Current-voltage characteristics.
+- Rectification.
+
+**BJT**
+- Base, collector, and emitter.
+- Cutoff, active, and saturation regions.
+- Switching.
+- Amplification.
+
+**MOSFET**
+- Gate, drain, and source.
+- Gate voltage.
+- Switching.
+- Conducting behaviour.
+
+**Operational Amplifier**
+- Differential inputs.
+- Feedback.
+- Inverting and non-inverting modes.
+- Comparator behaviour.
+
+**555 Timer**
+- Internal block diagram.
+- Comparators.
+- Flip-flop.
+- Timing capacitor.
+- Astable operation.
+- Monostable operation.
+
+**Voltage Regulators**
+- Input and output.
+- Regulation.
+- Power dissipation.
+- Efficiency.
+
+## 10.3 Sensor Animations
+
+Create interactive pages for:
+
+### HC-SR04
+
+Show trigger pulse, ultrasonic generation, sound propagation, reflection, echo detection, and distance calculation.
+
+### MPU6050
+
+Show accelerometer axes, gyroscope axes, orientation, angular velocity, acceleration, and sensor fusion fundamentals.
+
+Allow users to rotate a 3D sensor representation and observe axis changes.
+
+### IR Obstacle Sensor
+
+Show infrared emission, reflection, receiver response, detection threshold, and digital output.
+
+### LDR
+
+Show changing illumination, resistance, voltage divider, and output voltage.
+
+### Rotary Encoder
+
+Show A and B channels, quadrature signals, direction detection, pulse counting, and RPM calculation.
+
+### Temperature and Humidity Sensors
+
+Show environmental measurements, output representation, and communication process.
+
+## 10.4 Actuator Animations
+
+### DC Motor
+
+Show stator, rotor, magnetic interaction, torque generation, rotation, back EMF, and speed response to voltage or PWM changes.
+
+### Servo Motor
+
+Show PWM input, target angle, internal feedback, motor movement, and position response.
+
+### Stepper Motor
+
+Show winding activation, excitation sequences, full-step and half-step modes, direction, and rotation.
+
+### Relay
+
+Show coil activation, magnetic field, contact movement, and switching.
+
+### Buzzer
+
+Show how electrical signals produce sound using an appropriate explanatory model.
+
+## 10.5 Microcontroller and Protocol Animations
+
+Include:
+
+- Arduino architecture.
+- ESP32 architecture.
+- STM32 architecture.
+- GPIO.
+- ADC.
+- DAC.
+- PWM.
+- Timers.
+- Interrupts.
+- UART.
+- I2C.
+- SPI.
+- CAN.
+
+For ADC, demonstrate sampling, quantization, and digital conversion.
+
+For PWM, demonstrate frequency, period, and duty cycle.
+
+For I2C, animate start, address, ACK/NACK, data, and stop conditions.
+
+For SPI, demonstrate the four clock modes and data transmission.
+
+---
+
+# 11. INTERACTIVE EXPERIMENTS
+
+Every module and project should include virtual experiments where practical.
+
+Examples:
+
+- Change resistor value and observe circuit current.
+- Change capacitance and observe charging time.
+- Change diode voltage and observe conduction.
+- Change BJT base current and observe collector behaviour.
+- Change MOSFET gate voltage and observe conduction.
+- Change ambient light and observe LDR resistance.
+- Move an object and observe ultrasonic distance.
+- Change PWM duty cycle and observe motor speed.
+- Change servo angle and observe its movement.
+- Rotate a virtual MPU6050 and observe sensor outputs.
+- Change logic inputs and observe gate outputs.
+- Change UART baud rate and examine transmission timing.
+
+Each experiment should include reset, repeat, and parameter adjustment controls.
+
+---
+
+# 12. EMBEDDED SYSTEMS LAB
+
+## 12.1 Microcontroller Pinout Explorer
+
+Support:
+
+- Arduino Uno.
+- Arduino Mega.
+- ESP32 DevKit.
+- STM32 Blue Pill.
+- Raspberry Pi Pico.
+
+Provide interactive board representations.
+
+Selecting a pin should display:
+
+- Pin name and number.
+- GPIO functionality.
+- ADC and PWM capability.
+- Communication functions.
+- Voltage limits.
+- Input/output capability.
+- Special restrictions.
+- Relevant documentation.
+
+Allow searching pins by ADC, PWM, UART, SPI, I2C, and interrupts.
+
+Use accurate information for the specific board and revision.
+
+## 12.2 Embedded Calculators
+
+Implement:
+
+- ADC voltage calculator.
+- ADC resolution calculator.
+- PWM frequency calculator.
+- PWM duty cycle calculator.
+- Timer and prescaler calculator.
+- UART baud rate calculator.
+- I2C address calculator.
+- SPI configuration tool.
+- Logic-level compatibility checker.
+- Pull-up resistor calculator.
+- Debouncing simulator.
+- Interrupt timing calculator.
+- Bitwise calculator.
+- Number system converter.
+
+## 12.3 Protocol Visualizers
+
+Build interactive visualizers for UART, I2C, SPI, and CAN.
+
+Allow modification of parameters and show corresponding timing diagrams, signal states, and communication sequences.
+
+---
+
+# 13. SENSORS AND ACTUATORS LAB
+
+Include:
+
+- MPU6050 visualization.
+- Accelerometer and gyroscope visualization.
+- IMU calibration.
+- Orientation and quaternion visualization.
+- Ultrasonic distance calculator.
+- Encoder-to-RPM calculator.
+- DC motor speed and torque calculator.
+- Gear ratio calculator.
+- Servo PWM visualizer.
+- Stepper motor calculator.
+- Motor driver selection.
+- Battery configuration and runtime calculator.
+
+Provide a Sensor Data Playground.
+
+Users should be able to enter numerical data or upload CSV files and generate graphs.
+
+Support:
+- Multiple data channels.
+- Time-series plots.
+- Zooming and panning.
+- Labels and units.
+- Basic statistics.
+- Data export.
+
+---
+
+# 14. ROBOTICS LAB
+
+## 14.1 Robot Arm Engineering
+
+Include:
+
+- Forward kinematics.
+- Inverse kinematics.
+- Two-link manipulator.
+- Three-link manipulator.
+- Denavit-Hartenberg calculator.
+- Homogeneous transformation matrices.
+- Coordinate frame visualizer.
+- Euler angle and quaternion converter.
+- Jacobian calculator.
+- Singularity analysis.
+- Manipulability visualization.
+- Trajectory generation.
+
+Provide 2D and 3D interactive visualizations.
+
+Users should be able to change link dimensions and joint angles and observe the robot configuration.
+
+Show end-effector position, orientation, and relevant mathematical calculations.
+
+## 14.2 Mobile Robotics
+
+Include:
+
+- Differential-drive kinematics.
+- Odometry.
+- Wheel radius and wheelbase calculator.
+- Wheel RPM and linear velocity calculator.
+- Robot motion visualization.
+- 2D obstacle map editor.
+- LiDAR data visualizer.
+- A* path planning.
+- Dijkstra path planning.
+- RRT path planning.
+- Linear interpolation.
+- Cubic interpolation.
+- Quintic interpolation.
+
+Allow users to create obstacles, choose start and goal points, run planning algorithms, and observe the algorithm's progress.
+
+## 14.3 ROS 2 Learning and Visualization
+
+Include lessons and tools for:
+
+- Nodes.
+- Topics.
+- Services.
+- Actions.
+- Messages.
+- Parameters.
+- Launch files.
+- URDF.
+- TF2.
+- RViz.
+- ROS 2 control.
+- Nav2.
+- Mapping.
+- Localization.
+- SLAM.
+- Motion planning.
+
+Provide URDF visualization, coordinate frame exploration, and Python/C++ examples where feasible.
+
+---
+
+# 15. CONTROL SYSTEMS LAB
+
+Build an interactive control systems simulation environment.
+
+Include:
+
+- PID controller.
+- First-order response.
+- Second-order response.
+- Step response.
+- Open-loop and closed-loop comparison.
+- Transfer function visualizer.
+- Bode plot.
+- Root locus fundamentals.
+- Low-pass filter.
+- High-pass filter.
+- Complementary filter.
+- Kalman filter.
+- State-space tools.
+
+## 15.1 PID Simulator
+
+This is a major feature.
+
+Allow users to modify Kp, Ki, and Kd through sliders and numerical inputs.
+
+Show live graphs for:
+
+- Setpoint.
+- Actual output.
+- Error.
+- Control effort.
+
+Calculate and display:
+
+- Rise time.
+- Overshoot.
+- Settling time.
+- Steady-state error.
+
+Include practical example systems:
+
+- DC motor speed control.
+- Motor position control.
+- Self-balancing robot.
+- Temperature control.
+
+Changing a parameter must update the simulation.
+
+---
+
+# 16. PCB DESIGN LAB
+
+Provide PCB design learning tools and integration with an established EDA environment where practical.
+
+Include:
+
+- Schematic fundamentals.
+- Symbols and footprints.
+- PCB layout.
+- Track routing.
+- Copper layers.
+- Ground planes.
+- Via placement.
+- Power distribution.
+- Design rule checks.
+- Gerber generation.
+- PCB manufacturing and assembly.
+
+Do not unnecessarily attempt to build a complete professional PCB engine from scratch when established integration options are available.
+
+---
+
+# 17. PROGRAMMING STUDIO
+
+Support:
+
+- C.
+- C++.
+- Arduino IDE.
+- ESP-IDF.
+- STM32 HAL.
+- MicroPython.
+- Python.
+
+Include interactive programming lessons and practical code exercises.
+
+Provide code generation for:
+
+- MPU6050 readings.
+- PWM generation.
+- Encoder readings.
+- Servo control.
+- Interrupt configuration.
+- UART communication.
+- I2C communication.
+- SPI communication.
+- PID implementation.
+- Ultrasonic sensing.
+- DC motor control.
+- Differential-drive kinematics.
+
+Allow users to edit, syntax-highlight, save, copy, and download code.
+
+---
+
+# 18. AI ENGINEERING ASSISTANT
+
+Create a specialized engineering AI assistant.
+
+Provide different assistance modes:
+
+### Learning Assistant
+
+Explains engineering concepts and generates practice exercises.
+
+### Circuit Assistant
+
+Analyzes circuit descriptions, helps with calculations, and identifies potential wiring issues.
+
+### Embedded Systems Assistant
+
+Helps with microcontroller configuration, programming, peripherals, registers, and debugging.
+
+### Robotics Assistant
+
+Assists with kinematics, dynamics, motion planning, navigation, and control.
+
+### Code Debugger
+
+Analyzes code, compiler errors, logs, and likely hardware/software issues.
+
+### Project Assistant
+
+Helps plan projects, select components, create task lists, and document experiments.
+
+The assistant should use relevant project, component, and lesson context.
+
+Clearly distinguish verified facts, assumptions, and possible explanations.
+
+Do not invent datasheet values, pin mappings, APIs, or compatibility claims.
+
+Keep all private AI API credentials on the backend.
+
+---
+
+# 19. COMPONENT LIBRARY
+
+Create a searchable component database.
+
+Categories:
+
+- Microcontrollers.
+- Sensors.
+- Motors.
+- Motor drivers.
+- Transistors.
+- Diodes.
+- Operational amplifiers.
+- Passive components.
+- Displays.
+- Communication modules.
+- Batteries.
+- Power supplies.
+- Actuators.
+- Robotics components.
+
+Each component page should include:
+
+- Name.
+- Image where available.
+- Description.
+- Pinout.
+- Operating voltage.
+- Current requirements.
+- Communication interfaces.
+- Electrical limitations.
+- Typical applications.
+- Official datasheet.
+- Example wiring.
+- Example code.
+- Compatibility information.
+
+## 19.1 Component Compatibility Checker
+
+Allow users to select multiple components and check potential compatibility.
+
+Check:
+
+- Operating voltage.
+- Logic voltage.
+- Current requirements.
+- Communication compatibility.
+- Pin availability.
+- Power requirements.
+- Electrical limitations.
+
+Classify findings as:
+
+- Verified compatible.
+- Compatible with conditions.
+- Incompatible.
+- Requires more information.
+
+Do not make unsupported claims.
+
+---
+
+# 20. GUIDED PROJECT LIBRARY
+
+Provide detailed step-by-step practical engineering projects that connect lessons to real applications.
+
+Every project should contain:
+
+1. Objective.
+2. Prerequisites.
+3. Required components.
+4. Estimated budget where reliable prices are available.
+5. Circuit diagram.
+6. Hardware explanation.
+7. Step-by-step construction.
+8. Calculations.
+9. Programming.
+10. Simulation.
+11. Testing procedure.
+12. Troubleshooting.
+13. Expected results.
+14. Further improvements.
+
+Provide projects covering:
+
+- Basic electronics.
+- Analog electronics.
+- Digital electronics.
+- Microcontrollers.
+- Sensors and actuators.
+- Motor control.
+- Robotics.
+- Autonomous systems.
+
+Virtual versions should be available wherever feasible.
+
+---
+
+# 21. PROJECT WORKSPACE
+
+Allow users to create and manage engineering projects.
+
+Each project should contain:
+
+- Title.
+- Description.
+- Objectives.
+- Components.
+- Estimated cost.
+- Pin assignments.
+- Circuit diagrams.
+- Code.
+- Calculations.
+- Simulation results.
+- Notes.
+- Experiments.
+- Debugging history.
+- Milestones.
+- Task checklist.
+- Progress tracking.
+
+Support:
+- Save and load.
+- Multiple versions.
+- Project duplication.
+- PDF export.
+- JSON export.
+- Read-only project sharing where supported.
+
+Link projects to the relevant lessons, calculators, component pages, and simulations.
+
+Preserve user work between page navigation and application sessions.
+
+---
+
+# 22. GAMIFICATION AND USER PROGRESS
+
+Make learning engaging without making the interface distracting.
+
+Include:
+
+- XP points.
+- Learning streaks.
+- Daily goals.
+- Achievements.
+- Subject completion.
+- Topic mastery.
+- Weekly activity.
+- Practice challenges.
+- Revision reminders.
+- Optional leaderboards.
+
+The user dashboard should display:
+
+- Completed courses.
+- Completed lessons.
+- Quiz performance.
+- Learning time.
+- Current roadmap.
+- Strong topics.
+- Topics needing revision.
+- Saved projects.
+- Recent experiments.
+
+Do not remove meaningful progress when users miss a day.
+
+---
+
+# 23. USER INTERFACE AND VISUAL DESIGN
+
+Maintain a distinctive, modern engineering identity for RoboBench.
+
+The interface should feel like a combination of engineering development software, an interactive learning platform, and a virtual laboratory.
+
+### Design requirements
+
+- Professional interface.
+- Dark theme with optional light mode.
+- Clean typography.
+- Clear visual hierarchy.
+- Responsive layouts.
+- Consistent navigation.
+- Interactive graphs.
+- Technical illustrations.
+- Functional controls.
+- Well-organized engineering workspaces.
+- Accessible colour contrast and keyboard navigation.
+
+Different modules should have layouts suitable for their actual purposes.
+
+For example:
+
+Learning pages should prioritize explanations and experiments.
+
+Circuit Builder should have a large interactive canvas.
+
+Project Simulator should display the circuit, controls, measurements, and working explanations.
+
+Module Explorer should prioritize component diagrams and animated visualizations.
+
+Robotics Lab should prioritize the 2D or 3D simulation area.
+
+Calculators should emphasize inputs, formulas, and results.
+
+Do not force every section into identical dashboard cards.
+
+Avoid excessive gradients, unnecessary animations, and visual clutter.
+
+Do not change the existing brand identity or established design language when extending an existing application.
+
+---
+
+# 24. TECHNICAL ARCHITECTURE AND IMPLEMENTATION QUALITY
+
+This must be a genuinely functional engineering application, not a static UI prototype.
+
+### Development principles
+
+1. Inspect the existing project structure before making changes.
+2. Reuse the existing framework and working code.
+3. Do not remove previously developed features.
+4. Separate calculation logic from UI components.
+5. Create reusable component models.
+6. Separate simulation engines from visualization code.
+7. Use persistent storage for user data.
+8. Implement appropriate APIs.
+9. Use secure authentication where required.
+10. Keep private API credentials on the backend.
+11. Validate user inputs.
+12. Handle extreme values and invalid states.
+13. Use SI units by default.
+14. Include unit conversions.
+15. Optimize animations and simulations.
+16. Provide loading, error, and empty states.
+17. Ensure accessibility and responsiveness.
+18. Use proper error handling.
+19. Test actual calculations.
+20. Maintain a modular and extensible architecture.
+
+### Simulation accuracy
+
+Clearly distinguish between:
+
+**Animated explanation:** A visual demonstration intended to explain a concept.
+
+**Mathematical simulation:** A system that calculates behaviour using equations and engineering models.
+
+**Full simulation:** A system that uses an appropriate electrical, physical, or firmware simulation engine.
+
+For example, displaying an animated motor is not equivalent to calculating its speed response under changing load conditions.
+
+Use established simulation engines and open-source libraries where appropriate.
+
+For circuit simulation, evaluate suitable SPICE-based technologies.
+
+For digital logic, use actual logic-state models.
+
+For robotics, use appropriate kinematics and dynamics models.
+
+For firmware execution, integrate a supported microcontroller simulation environment where feasible.
+
+If full execution is not implemented, clearly identify an educational or behavioural simulation instead.
+
+Never display fabricated simulation results.
+
+### Technical documentation
+
+Use official manufacturer documentation and reliable technical references for:
+
+- Microcontroller pinouts.
+- Component specifications.
+- Sensor characteristics.
+- Electrical limits.
+- Communication protocols.
+- Hardware configuration.
+
+Every technical calculator and simulator should have appropriate validation and test cases.
+
+---
+
+# 25. DEVELOPMENT ROADMAP
+
+Implement the application in organized phases.
+
+Do not attempt to implement everything in one uncontrolled operation.
+
+### PHASE 1: Core Learning Platform
+
+Implement:
+
+- Dashboard.
+- Navigation.
+- Back Arrow navigation system.
+- User progress.
+- Engineering courses.
+- Electrical fundamentals.
+- Circuit analysis.
+- Analog electronics.
+- Digital electronics.
+- Embedded systems fundamentals.
+- Interactive lessons.
+- Quizzes.
+- Flashcards.
+- Basic visualizations.
+- Electronics calculators.
+
+### PHASE 2: Electronics and Embedded Systems Workbench
+
+Implement:
+
+- Microcontroller pinout explorer.
+- Embedded calculators.
+- Communication protocol visualizers.
+- Sensor and motor calculators.
+- Component library.
+- Basic project workspace.
+- Code generator.
+- Sensor data visualizer.
+
+### PHASE 3: Circuit Studio and Project Simulator
+
+Implement:
+
+- Virtual breadboard.
+- Schematic editor.
+- Circuit Builder.
+- Component selection.
+- Drag-and-drop placement.
+- Pin connections.
+- Component editing.
+- Circuit validation.
+- Basic circuit simulation.
+- Predefined electronics projects.
+- Project explanations.
+
+### PHASE 4: How It Works and Module Explorer
+
+Implement:
+
+- Animated component explanations.
+- Sensor visualizations.
+- Actuator visualizations.
+- Microcontroller architecture visualizations.
+- Signal flow animations.
+- Step-by-step project operation.
+- Interactive module experiments.
+- Project fault demonstrations.
+
+### PHASE 5: Advanced Robotics and Control
+
+Implement:
+
+- Robot kinematics.
+- Mobile robotics.
+- Path planning.
+- Trajectory generation.
+- PID simulation.
+- Kalman filter visualization.
+- ROS 2 learning tools.
+- URDF visualization.
+
+### PHASE 6: Advanced Engineering Features
+
+Implement:
+
+- PCB design integration.
+- Advanced simulations.
+- AI engineering assistant.
+- Advanced code debugging.
+- Hardware connectivity through supported browser APIs.
+- Advanced project development environments.
+
+### PHASE 7: Personalization and Community
+
+Implement:
+
+- Personalized learning paths.
+- Advanced spaced repetition.
+- Project sharing.
+- Community challenges.
+- User-generated learning resources.
+- Collaboration features.
+
+Maintain an implementation checklist showing:
+
+- Fully implemented.
+- Partially implemented.
+- Not yet implemented.
+- Requires external integration.
+
+---
+
+# 26. TESTING AND QUALITY ASSURANCE
+
+Before considering any feature complete, test its actual functionality.
+
+### Navigation testing
+
+Verify that:
+
+- Every page has a Back Arrow.
+- Every Back Arrow navigates to the correct previous page.
+- Browser Back and Forward work.
+- Page state is preserved where appropriate.
+- Direct links have sensible fallback navigation.
+- Nested navigation does not create incorrect history entries.
+- No page becomes inaccessible through navigation.
+
+### Calculator testing
+
+Verify equations and results against known reference calculations.
+
+Test invalid inputs, zero values, and extreme values.
+
+### Circuit Builder testing
+
+Verify:
+
+- Component placement.
+- Pin selection.
+- Wire creation.
+- Connection modification.
+- Properties editing.
+- Validation warnings.
+- Saving and loading.
+- Simulation behaviour.
+
+### Project Simulator testing
+
+Verify:
+
+- Project selection.
+- Correct circuit display.
+- Simulation controls.
+- Parameter updates.
+- Measurement displays.
+- Step-by-step explanations.
+- Reset and repeat functionality.
+
+### Module Explorer testing
+
+Verify:
+
+- Animations.
+- Input adjustments.
+- Signal visualizations.
+- Component explanations.
+- Pinout information.
+- Related experiments.
+
+### Regression testing
+
+Verify that all existing features still work after adding new modules.
+
+Test desktop, tablet, and mobile layouts.
+
+Do not mark a feature complete solely because its page appears visually correct.
+
+---
+
+# 27. IMPORTANT INSTRUCTIONS FOR THE AI DEVELOPMENT TOOL
+
+Before implementation:
+
+1. Inspect the existing codebase.
+2. Understand the current application architecture.
+3. Identify already implemented features.
+4. Identify incomplete or missing features.
+5. Identify reusable code and components.
+6. Identify technical limitations and required integrations.
+7. Create an implementation plan.
+
+During implementation:
+
+- Preserve completed functionality.
+- Do not unnecessarily rewrite existing code.
+- Do not replace the existing visual design.
+- Avoid duplicated modules.
+- Reuse shared component and data models.
+- Implement features incrementally.
+- Test each module before integration.
+- Preserve saved user data.
+- Update the feature implementation checklist.
+
+Do not create dozens of static pages with buttons that do nothing.
+
+Do not display fake simulations, dummy component specifications, or fabricated technical results.
+
+When a feature requires an external engine or service, identify the dependency and implement a realistic integration approach.
+
+If a feature is too complex for complete implementation in the current environment, implement the working parts first and clearly identify what remains.
+
+---
+
+# 28. FINAL PRODUCT EXPECTATION
+
+RoboBench should become a comprehensive virtual engineering environment for learning and developing real electronics and robotics systems.
+
+A beginner should be able to learn voltage, current, and resistance, build a virtual circuit, observe its behaviour, and understand the underlying principles.
+
+An electronics hobbyist should be able to assemble a circuit from a library of electronic components, connect modules, examine potential wiring errors, and simulate supported circuits.
+
+An embedded systems developer should be able to explore microcontroller pins, configure peripherals, calculate timing parameters, generate code, and debug problems.
+
+A robotics enthusiast should be able to study kinematics, visualize a robotic arm, calculate end-effector position, explore motion planning, and simulate control systems.
+
+A learner should be able to open any supported electronic module, understand its pinout, view its internal working principle, interact with its parameters, and perform a virtual experiment.
+
+A project developer should be able to select a predefined electronics project, understand how it works, modify its components, simulate its behaviour, and save a customized version.
+
+The application should connect all these capabilities into one coherent experience.
+
+**The ultimate goal is to make RoboBench a combination of an interactive engineering academy, virtual electronics laboratory, embedded development environment, robotics simulator, and AI-powered engineering assistant.**
+
+Prioritize technical accuracy, practical usefulness, interactive learning, reliable simulations, and an excellent user experience.
+
+Most importantly, preserve all previously implemented functionality and make every new feature integrate naturally with the existing application.
+
+Begin by auditing the current codebase and preparing the implementation plan. Then implement, integrate, and test the features incrementally.

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Microchip outer housing -->
+    <path
+        android:fillColor="#FF182636"
+        android:strokeColor="#FF22D3EE"
+        android:strokeWidth="2.8"
+        android:pathData="M34,34 L74,34 C76.2,34 78,35.8 78,38 L78,70 C78,72.2 76.2,74 74,74 L34,74 C31.8,74 30,72.2 30,70 L30,38 C30,35.8 31.8,34 34,34 Z" />
+    <!-- Top & Bottom IC pins -->
+    <path
+        android:fillColor="#FF22D3EE"
+        android:pathData="M40,24h4v10h-4z M52,24h4v10h-4z M64,24h4v10h-4z M40,74h4v10h-4z M52,74h4v10h-4z M64,74h4v10h-4z" />
+    <!-- Left & Right IC pins -->
+    <path
+        android:fillColor="#FF22D3EE"
+        android:pathData="M20,42h10v4h-10z M20,52h10v4h-10z M20,62h10v4h-10z M78,42h10v4h-10z M78,52h10v4h-10z M78,62h10v4h-10z" />
+    <!-- Oscilloscope pulse trace inside chip -->
+    <path
+        android:strokeColor="#FFF59E0B"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M36,56 L44,56 L49,43 L56,65 L62,48 L66,56 L72,56" />
+</vector>
